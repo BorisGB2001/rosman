@@ -3,7 +3,7 @@
 {{if .Err}}<div class="note err">{{.Err}}</div>{{end}}
 <div class="cardhead"><h1 style="margin:0">{{t "lay.title"}}: {{.Title}}{{if .Sub}} <small class="muted">{{.Sub}}</small>{{end}}</h1>
   <a href="{{.Back}}" class="muted small" style="margin-left:auto">← {{if .IsDevice}}{{t "dev.back_card"}}{{else}}{{t "ven.title"}}{{end}}</a>
-  {{if .IsDevice}}<form class="inline" method="post" action="{{.Back}}/reboot" onsubmit="return confirm('{{t "dev.reboot_confirm"}}')"><button class="btn sm danger" type="submit">⟲ {{t "dev.reboot"}}</button></form>{{end}}</div>
+  {{if .IsDevice}}<form class="inline" method="post" action="{{.Back}}/reboot" onsubmit="return confirm('{{t "dev.reboot_confirm"}}')"><button class="btn sm danger" type="submit" data-tip="{{t "tip.reboot"}}">⟲ {{t "dev.reboot"}}</button></form>{{end}}</div>
 <p class="muted small" style="margin-top:-6px">{{if .IsDevice}}{{t "lay.help_device"}}{{else}}{{t "lay.help"}}{{end}}</p>
 {{if .IsDevice}}<p id="lg-default-note" class="small" style="display:none;margin:-4px 0 8px;color:var(--accent)"></p>{{end}}
 {{if .IsDevice}}

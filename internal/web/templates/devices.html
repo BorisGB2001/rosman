@@ -22,11 +22,11 @@
         <option value="ap" {{if eq .FType "ap"}}selected{{end}}>{{t "dtype.ap"}}</option>
       </select>
     </form>
-    <button type="button" class="btn sm secondary gearbtn" data-cols-for="devtable" title="{{t "col.columns"}}">⚙</button>
-    {{if canWrite .User}}<a class="btn sm secondary iconbtn" href="/devices/import" data-tip="{{t "imp.title"}}" aria-label="{{t "imp.title"}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></a>{{end}}
-    <a class="btn sm secondary iconbtn" href="/devices.csv" data-tip="{{t "dev.export_csv"}}" aria-label="{{t "dev.export_csv"}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></a>
-    {{if isAdmin .User}}<a class="btn secondary sm" href="/provision">{{t "prov.title"}}</a>{{end}}
-    {{if canWrite .User}}<a class="btn primary sm" href="/devices/new">+ {{t "nav.add"}}</a>{{end}}
+    <button type="button" class="btn sm secondary gearbtn" data-cols-for="devtable" data-tip="{{t "col.columns"}}&#10;{{t "tip.columns"}}" aria-label="{{t "col.columns"}}">⚙</button>
+    {{if canWrite .User}}<a class="btn sm secondary iconbtn" href="/devices/import" data-tip="{{t "imp.title"}}&#10;{{t "tip.import"}}" aria-label="{{t "imp.title"}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></a>{{end}}
+    <a class="btn sm secondary iconbtn" href="/devices.csv" data-tip="{{t "dev.export_csv"}}&#10;{{t "tip.export"}}" aria-label="{{t "dev.export_csv"}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></a>
+    {{if isAdmin .User}}<a class="btn secondary sm" href="/provision" data-tip="{{t "tip.provision"}}">{{t "prov.title"}}</a>{{end}}
+    {{if canWrite .User}}<a class="btn primary sm" href="/devices/new" data-tip="{{t "tip.add"}}">+ {{t "nav.add"}}</a>{{end}}
   </div>
 </div>
 <div class="card">
@@ -35,17 +35,17 @@
   <form id="bulkform" method="post" action="/bulk" style="display:flex;flex-direction:row;gap:8px;align-items:center;flex-wrap:wrap">
     <input type="hidden" name="from" value="devices"><input type="hidden" name="back" id="bulkback" value="">
     <span class="muted small">{{t "bulk.selected"}} <b id="selcount">0</b></span>
-    <button class="btn sm" type="submit" name="action" value="poll" onclick="return selConfirm('{{t "bulk.confirm"}}')">{{t "dev.poll"}}</button>
-    <button class="btn sm" type="submit" name="action" value="backup" onclick="return selConfirm('{{t "bulk.confirm"}}')">{{t "dev.backup"}}</button>
-    <button class="btn sm" type="submit" name="action" value="fwcheck" onclick="return selConfirm('{{t "bulk.confirm"}}')">{{t "dev.fw_check"}}</button>
+    <button class="btn sm" type="submit" name="action" value="poll" data-tip="{{t "tip.poll"}}" onclick="return selConfirm('{{t "bulk.confirm"}}')">{{t "dev.poll"}}</button>
+    <button class="btn sm" type="submit" name="action" value="backup" data-tip="{{t "tip.backup"}}" onclick="return selConfirm('{{t "bulk.confirm"}}')">{{t "dev.backup"}}</button>
+    <button class="btn sm" type="submit" name="action" value="fwcheck" data-tip="{{t "tip.fwcheck"}}" onclick="return selConfirm('{{t "bulk.confirm"}}')">{{t "dev.fw_check"}}</button>
     <button class="btn sm" type="submit" name="action" value="syslog_on" title="{{t "slg.bulk_on_tip"}}" onclick="return selConfirm('{{t "slg.bulk_on_confirm"}}')">{{t "slg.bulk_on"}}</button>
-    <button class="btn sm danger" type="submit" name="action" value="upgrade" onclick="return selConfirm('{{t "bulk.upgrade_confirm"}}')" {{if not .HasSSH}}disabled title="{{t "dev.need_ssh"}}"{{end}}>⬆ {{t "bulk.upgrade"}}</button>
-    <button class="btn sm danger" type="submit" name="action" value="reboot" onclick="return selConfirm('{{t "bulk.reboot_confirm"}}')">⟲ {{t "dev.reboot"}}</button>
+    <button class="btn sm danger" type="submit" name="action" value="upgrade" onclick="return selConfirm('{{t "bulk.upgrade_confirm"}}')" data-tip="{{t "tip.bulk_upgrade"}}{{if not .HasSSH}}&#10;{{t "dev.need_ssh"}}{{end}}" {{if not .HasSSH}}disabled{{end}}>⬆ {{t "bulk.upgrade"}}</button>
+    <button class="btn sm danger" type="submit" name="action" value="reboot" data-tip="{{t "tip.bulk_reboot"}}" onclick="return selConfirm('{{t "bulk.reboot_confirm"}}')">⟲ {{t "dev.reboot"}}</button>
     {{if .Templates}}
     <span class="muted">·</span>
     <select name="template_id" style="max-width:160px">{{range .Templates}}<option value="{{.ID}}">{{.Name}}</option>{{end}}</select>
     <input name="guard" value="120" style="width:70px" title="{{t "tpl.guard"}}">
-    <button class="btn sm" type="submit" name="action" value="template" onclick="return selConfirm('{{t "bulk.confirm"}}')">{{t "tpl.apply"}}</button>
+    <button class="btn sm" type="submit" name="action" value="template" data-tip="{{t "tip.tpl_apply"}}" onclick="return selConfirm('{{t "bulk.confirm"}}')">{{t "tpl.apply"}}</button>
     {{end}}
   </form>
   {{if and .OutdatedN .HasSSH}}

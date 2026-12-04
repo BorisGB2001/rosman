@@ -3,22 +3,22 @@
 {{if .Err}}<div class="note err">{{.Err}}</div>{{end}}
 <div class="cardhead">
   <h1 style="margin:0">{{.D.Name}} <small class="muted">{{.D.IP}}:{{.D.APIPort}}</small>{{if .InMaint}} <span class="badge" title="{{t "maint.note"}}">🔧 {{t "maint.active"}}</span>{{end}}</h1>
-  <a class="btn sm secondary" href="/devices/{{.D.ID}}/services">{{t "svc.title"}}</a>
-  <a class="btn sm secondary" href="/devices/{{.D.ID}}/capsman">CAPsMAN</a>
-  <a class="btn sm secondary" href="/devices/{{.D.ID}}/firewall">{{t "fire.title"}}</a>
-  <a class="btn sm secondary" href="/devices/{{.D.ID}}/cve">{{t "cve.title"}}</a>
-  <a class="btn sm secondary" href="/devices/{{.D.ID}}/tools">{{t "tool.title"}}</a>
-  <a class="btn sm secondary" href="/devices/{{.D.ID}}/lte">LTE</a>
-  <a class="btn sm secondary" href="/devices/{{.D.ID}}/vpn">VPN</a>
-  <a class="btn sm secondary" href="/devices/{{.D.ID}}/net">{{t "net.title"}}</a>
+  <a class="btn sm secondary" href="/devices/{{.D.ID}}/services" data-tip="{{t "tip.svc"}}">{{t "svc.title"}}</a>
+  <a class="btn sm secondary" href="/devices/{{.D.ID}}/capsman" data-tip="{{t "tip.capsman"}}">CAPsMAN</a>
+  <a class="btn sm secondary" href="/devices/{{.D.ID}}/firewall" data-tip="{{t "tip.fire"}}">{{t "fire.title"}}</a>
+  <a class="btn sm secondary" href="/devices/{{.D.ID}}/cve" data-tip="{{t "tip.cve"}}">{{t "cve.title"}}</a>
+  <a class="btn sm secondary" href="/devices/{{.D.ID}}/tools" data-tip="{{t "tip.tools"}}">{{t "tool.title"}}</a>
+  <a class="btn sm secondary" href="/devices/{{.D.ID}}/lte" data-tip="{{t "tip.lte"}}">LTE</a>
+  <a class="btn sm secondary" href="/devices/{{.D.ID}}/vpn" data-tip="{{t "tip.vpn"}}">VPN</a>
+  <a class="btn sm secondary" href="/devices/{{.D.ID}}/net" data-tip="{{t "tip.net"}}">{{t "net.title"}}</a>
   {{if canWrite .User}}<div class="badges devacts">
-    <form class="inline" method="post" action="/devices/{{.D.ID}}/poll"><button class="btn sm iconbtn" type="submit" data-tip="{{t "dev.poll"}}" aria-label="{{t "dev.poll"}}">{{template "aico" "poll"}}</button></form>
-    <form class="inline" method="post" action="/devices/{{.D.ID}}/backup"><button class="btn sm iconbtn primary" type="submit" data-tip="{{t "dev.backup"}}{{if not .HasSSH}} — {{t "dev.need_ssh"}}{{end}}" aria-label="{{t "dev.backup"}}" {{if not .HasSSH}}disabled{{end}}>{{template "aico" "backup"}}</button></form>
-    <form class="inline" method="post" action="/devices/{{.D.ID}}/fwcheck"><button class="btn sm iconbtn" type="submit" data-tip="{{t "dev.fw_check"}}" aria-label="{{t "dev.fw_check"}}">{{template "aico" "fwcheck"}}</button></form>
-    {{if .D.FwLatest}}{{if ne (fwfirst .D.FwLatest) (fwfirst .D.ROSVersion)}}<form class="inline" method="post" action="/devices/{{.D.ID}}/upgrade"><button class="btn sm iconbtn danger" type="submit" data-tip="{{t "dev.upgrade"}} {{fwfirst .D.FwLatest}}" aria-label="{{t "dev.upgrade"}}" onclick="return confirm('{{t "fw.confirm"}}')">{{template "aico" "upgrade"}}</button></form>{{end}}{{end}}
-    {{if and .D.RBUpgradeFw (ne .D.RBUpgradeFw .D.RBCurrentFw)}}<form class="inline" method="post" action="/devices/{{.D.ID}}/rbupgrade"><button class="btn sm iconbtn danger" type="submit" data-tip="{{t "dev.rb_upgrade"}} {{.D.RBUpgradeFw}}" aria-label="{{t "dev.rb_upgrade"}}" onclick="return confirm('{{t "dev.rb_confirm"}}')">{{template "aico" "chip"}}</button></form>{{end}}
-    <form class="inline" method="post" action="/devices/{{.D.ID}}/issuecert"><button class="btn sm iconbtn" type="submit" data-tip="{{t "dev.issue_cert"}}" aria-label="{{t "dev.issue_cert"}}">{{template "aico" "cert"}}</button></form>
-    <form class="inline" method="post" action="/devices/{{.D.ID}}/reboot"><button class="btn sm iconbtn danger" type="submit" data-tip="{{t "dev.reboot"}}" aria-label="{{t "dev.reboot"}}" onclick="return confirm('{{t "dev.reboot_confirm"}}')">{{template "aico" "reboot"}}</button></form>
+    <form class="inline" method="post" action="/devices/{{.D.ID}}/poll"><button class="btn sm iconbtn" type="submit" data-tip="{{t "dev.poll"}}&#10;{{t "tip.poll"}}" aria-label="{{t "dev.poll"}}">{{template "aico" "poll"}}</button></form>
+    <form class="inline" method="post" action="/devices/{{.D.ID}}/backup"><button class="btn sm iconbtn primary" type="submit" data-tip="{{t "dev.backup"}}{{if not .HasSSH}} — {{t "dev.need_ssh"}}{{end}}&#10;{{t "tip.backup"}}" aria-label="{{t "dev.backup"}}" {{if not .HasSSH}}disabled{{end}}>{{template "aico" "backup"}}</button></form>
+    <form class="inline" method="post" action="/devices/{{.D.ID}}/fwcheck"><button class="btn sm iconbtn" type="submit" data-tip="{{t "dev.fw_check"}}&#10;{{t "tip.fwcheck"}}" aria-label="{{t "dev.fw_check"}}">{{template "aico" "fwcheck"}}</button></form>
+    {{if .D.FwLatest}}{{if ne (fwfirst .D.FwLatest) (fwfirst .D.ROSVersion)}}<form class="inline" method="post" action="/devices/{{.D.ID}}/upgrade"><button class="btn sm iconbtn danger" type="submit" data-tip="{{t "dev.upgrade"}} {{fwfirst .D.FwLatest}}&#10;{{t "tip.upgrade"}}" aria-label="{{t "dev.upgrade"}}" onclick="return confirm('{{t "fw.confirm"}}')">{{template "aico" "upgrade"}}</button></form>{{end}}{{end}}
+    {{if and .D.RBUpgradeFw (ne .D.RBUpgradeFw .D.RBCurrentFw)}}<form class="inline" method="post" action="/devices/{{.D.ID}}/rbupgrade"><button class="btn sm iconbtn danger" type="submit" data-tip="{{t "dev.rb_upgrade"}} {{.D.RBUpgradeFw}}&#10;{{t "tip.rbupgrade"}}" aria-label="{{t "dev.rb_upgrade"}}" onclick="return confirm('{{t "dev.rb_confirm"}}')">{{template "aico" "chip"}}</button></form>{{end}}
+    <form class="inline" method="post" action="/devices/{{.D.ID}}/issuecert"><button class="btn sm iconbtn" type="submit" data-tip="{{t "dev.issue_cert"}}&#10;{{t "tip.cert"}}" aria-label="{{t "dev.issue_cert"}}">{{template "aico" "cert"}}</button></form>
+    <form class="inline" method="post" action="/devices/{{.D.ID}}/reboot"><button class="btn sm iconbtn danger" type="submit" data-tip="{{t "dev.reboot"}}&#10;{{t "tip.reboot"}}" aria-label="{{t "dev.reboot"}}" onclick="return confirm('{{t "dev.reboot_confirm"}}')">{{template "aico" "reboot"}}</button></form>
   </div>{{end}}
 </div>
 <div class="card">
@@ -118,8 +118,8 @@
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
     <h3 style="margin:0">{{t "dev.faceplate"}}</h3>
     <span class="badge">{{if eq .FpSource "device"}}{{t "fp.src_device"}}{{else if eq .FpSource "model"}}{{t "fp.src_model"}}{{else}}{{t "fp.src_auto"}}{{end}}</span>
-    {{if canWrite .User}}<a class="btn sm secondary" href="/devices/{{.D.ID}}/layout" style="margin-left:auto">✎ {{t "fp.edit_device"}}</a>
-    <form class="inline" method="post" action="/devices/{{.D.ID}}/reboot" onsubmit="return confirm('{{t "dev.reboot_confirm"}}')"><button class="btn sm danger" type="submit">⟲ {{t "dev.reboot"}}</button></form>{{end}}
+    {{if canWrite .User}}<a class="btn sm secondary" href="/devices/{{.D.ID}}/layout" style="margin-left:auto" data-tip="{{t "tip.edit_panel"}}">✎ {{t "fp.edit_device"}}</a>
+    <form class="inline" method="post" action="/devices/{{.D.ID}}/reboot" onsubmit="return confirm('{{t "dev.reboot_confirm"}}')"><button class="btn sm danger" type="submit" data-tip="{{t "tip.reboot"}}">⟲ {{t "dev.reboot"}}</button></form>{{end}}
   </div>
   {{if .Faceplate}}{{.Faceplate}}<p class="muted small" style="margin:10px 0 0">{{t "dev.faceplate_legend"}}</p>{{else}}<p class="muted">{{t "dev.faceplate_none"}}</p>{{end}}
 </div>

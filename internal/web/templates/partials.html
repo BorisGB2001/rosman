@@ -170,6 +170,15 @@
     }
     return textOf(e) ? e : null;
   }
+  // first line of a hint is its title (bold), the rest is the explanation
+  function fill(el){
+    var parts = textOf(el).split('\n');
+    tip.textContent = '';
+    if (parts.length > 1) {
+      var b = document.createElement('b'); b.textContent = parts[0]; tip.appendChild(b);
+      tip.appendChild(document.createTextNode('\n' + parts.slice(1).join('\n')));
+    } else { tip.textContent = parts[0]; }
+  }
   function place(el){
     var r = el.getBoundingClientRect();
     tip.style.left = '0px'; tip.style.top = '0px';
@@ -179,7 +188,8 @@
     if (y + h > window.innerHeight - 8) y = Math.max(8, r.top - h - 6);
     tip.style.left = x + 'px'; tip.style.top = y + 'px';
   }
-  document.addEventListener('mouseover', function(e){
+  // pointer events also arrive for disabled buttons, mouse events do not
+  document.addEventListener('pointerover', function(e){
     var el = owner(e.target);
     if (!el || el === cur) return;
     if (e.relatedTarget && el.contains(e.relatedTarget)) return;
@@ -187,19 +197,19 @@
     cur = el;
     timer = setTimeout(function(){
       if (cur !== el) return;
-      tip.textContent = textOf(el);
+      fill(el);
       place(el);
       tip.classList.add('show');
     }, delay());
   }, true);
-  document.addEventListener('mouseout', function(e){
+  document.addEventListener('pointerout', function(e){
     if (!cur) return;
     if (e.relatedTarget && cur.contains(e.relatedTarget)) return;
     hide();
   }, true);
-  document.addEventListener('focusin', function(e){ var el = owner(e.target); if (el && e.target.matches(':focus-visible')) { cur = el; tip.textContent = textOf(el); place(el); tip.classList.add('show'); } });
+  document.addEventListener('focusin', function(e){ var el = owner(e.target); if (el && e.target.matches(':focus-visible')) { cur = el; fill(el); place(el); tip.classList.add('show'); } });
   document.addEventListener('focusout', hide);
-  document.addEventListener('mousedown', hide);
+  document.addEventListener('pointerdown', hide);
   window.addEventListener('scroll', hide, true);
   window.addEventListener('resize', hide);
 })();
